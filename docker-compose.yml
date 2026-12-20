@@ -1,0 +1,17 @@
+# Самый простой способ получить PostgreSQL: установить Docker Desktop и выполнить
+#   docker compose up -d
+# Данные базы хранятся в томе "pgdata" и переживают перезапуск.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studentos
+      POSTGRES_PASSWORD: studentos
+      POSTGRES_DB: studentos
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
